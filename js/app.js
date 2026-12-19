@@ -7,7 +7,7 @@ const CURRENCY = 'CUP';
 
 const KEYS = {
   productos:            'cp_productos',
-  productosVersion:     'cp_productos_version', // <-- NUEVO
+  productosVersion:     'cp_productos_version',
   tickets:              'cp_tickets',
   currentTicket:        'cp_current_ticket',
   porcentajes:          'cp_porcentajes',
@@ -72,7 +72,7 @@ function normalize(str) {
 }
 
 // =============================================================
-// Carga / guardado y Migración
+// Carga / guardado
 // =============================================================
 
 function loadState() {
@@ -86,35 +86,30 @@ function loadState() {
     Storage.remove(KEYS.trabajadoresActivos);
   }
 
-  // --- LÓGICA DE MIGRACIÓN DE PRODUCTOS ---
+  // --- MIGRACIÓN DE PRODUCTOS POR VERSIÓN ---
   let productos = Storage.get(KEYS.productos, null);
   const versionGuardada = Storage.get(KEYS.productosVersion, 0);
 
   if (!Array.isArray(productos) || productos.length === 0) {
-    // Primera vez que se abre la app
+    // Primera vez: cargar catálogo por defecto
     productos = PRODUCTOS_DEFAULT.map(p => ({ ...p }));
     Storage.set(KEYS.productos, productos);
     Storage.set(KEYS.productosVersion, PRODUCTOS_VERSION);
   } else if (versionGuardada < PRODUCTOS_VERSION) {
-    // Hay una nueva versión: actualizamos precios y agregamos nuevos
+    // Hay nueva versión: actualizar precios/descripciones y agregar productos nuevos
     const productosMap = new Map(productos.map(p => [p.id, p]));
-    
-    PRODUCTOS_DEFAULT.forEach(defaultProd => {
-      if (productosMap.has(defaultProd.id)) {
-        // Actualizar precio y descripción, pero mantener el nombre por si lo editaron
-        const existing = productosMap.get(defaultProd.id);
-        existing.precio = defaultProd.precio;
-        existing.descripcion = defaultProd.descripcion;
+    PRODUCTOS_DEFAULT.forEach(d => {
+      if (productosMap.has(d.id)) {
+        const ex = productosMap.get(d.id);
+        ex.precio = d.precio;
+        ex.descripcion = d.descripcion;
       } else {
-        // Es un producto nuevo en el código, lo agregamos
-        productos.push({ ...defaultProd });
+        productos.push({ ...d });
       }
     });
-    
     Storage.set(KEYS.productos, productos);
     Storage.set(KEYS.productosVersion, PRODUCTOS_VERSION);
   }
-  
   State.productos = productos;
 
   State.tickets = Storage.get(KEYS.tickets, []);
@@ -316,6 +311,7 @@ function cancelEdit() {
   
   State.editingTicketId = null;
   State.currentTicket = [];
+  
   saveCurrentTicket();
   renderCurrentTicket();
 }
@@ -755,6 +751,7 @@ function renderResumen() {
   document.getElementById('totalVendido').textContent = formatMoney(s.totalVendido);
   document.getElementById('totalPedidos').textContent = s.totalPedidos;
 
+  // Trabajadores
   const selectorCont = document.getElementById('workerSelector');
   const activeCountEl = document.getElementById('activeWorkersCount');
   const todos = getAllTrabajadores();
@@ -778,6 +775,7 @@ function renderResumen() {
     });
   }
 
+  // Productos Vendidos con Checkbox
   const contVend = document.getElementById('productosVendidos');
   const entries = Object.values(s.vendidos).sort((a, b) => b.cantidad - a.cantidad);
   
@@ -813,6 +811,7 @@ function renderResumen() {
     });
   }
 
+  // Comisiones
   const contTra = document.getElementById('trabajadoresList');
 
   if (s.trabajadores.length === 0) {
@@ -904,46 +903,48 @@ function init() {
   searchInput.addEventListener('focus', () => {
     if (State.searchQuery.trim()) renderSearchResults();
   });
-
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.search-wrapper')) {
-      State.searchQuery = '';
-      renderSearchResults();
+      document.getElementById('searchResults').classList.add('hidden');
     }
   });
-
   document.getElementById('searchClear').addEventListener('click', () => {
-    const input = document.getElementById('searchInput');
-    input.value = '';
+    searchInput.value = '';
     State.searchQuery = '';
     renderSearchResults();
-    input.focus();
+    searchInput.focus();
   });
 
-  // Modal de producto
-  document.getElementById('addProductBtn').addEventListener('click', () => openProductModal());
-  document.getElementById('closeModalBtn').addEventListener('click', closeProductModal);
-  document.getElementById('cancelModalBtn').addEventListener('click', closeProductModal);
-  document.getElementById('productForm').addEventListener('submit', submitProductForm);
-
-  // Finalizar / limpiar ticket
-  document.getElementById('finalizeTicketBtn').addEventListener('click', finalizeTicket);
-  document.getElementById('clearTicketBtn').addEventListener('click', clearCurrentTicket);
+  document.getElementById('clearTicket').addEventListener('click', clearCurrentTicket);
   document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
+  document.getElementById('addTicket').addEventListener('click', finalizeTicket);
 
-  // Cerrar día
-  document.getElementById('cerrarDiaBtn').addEventListener('click', cerrarDia);
+  document.getElementById('addProductBtn').addEventListener('click', () => openProductModal(null));
+  document.getElementById('productSearch').addEventListener('input', (e) => {
+    State.productSearchQuery = e.target.value;
+    renderProductos();
+  });
 
-  // Render inicial
+  document.getElementById('productForm').addEventListener('submit', submitProductForm);
+  document.querySelectorAll('#productModal [data-close]').forEach(el => {
+    el.addEventListener('click', closeProductModal);
+  });
+
+  document.getElementById('cerrarDia').addEventListener('click', cerrarDia);
+
   renderCurrentTicket();
   renderTodayTickets();
+  renderProductos();
   renderResumen();
   renderIPV();
 }
 
-// Arrancar la aplicación cuando el DOM esté listo
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
+document.addEventListener('DOMContentLoaded', init);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => {
+      console.warn('SW registration failed:', err);
+    });
+  });
 }
