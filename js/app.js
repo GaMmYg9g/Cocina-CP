@@ -904,61 +904,46 @@ function init() {
   searchInput.addEventListener('focus', () => {
     if (State.searchQuery.trim()) renderSearchResults();
   });
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.search-wrapper')) {
-      document.getElementById('searchResults').classList.add('hidden');
+      State.searchQuery = '';
+      renderSearchResults();
     }
   });
+
   document.getElementById('searchClear').addEventListener('click', () => {
-    searchInput.value = '';
+    const input = document.getElementById('searchInput');
+    input.value = '';
     State.searchQuery = '';
     renderSearchResults();
-    searchInput.focus();
+    input.focus();
   });
 
-  document.getElementById('clearTicket').addEventListener('click', clearCurrentTicket);
-  document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
-  document.getElementById('addTicket').addEventListener('click', finalizeTicket);
-
-  document.getElementById('addProductBtn').addEventListener('click', () => openProductModal(null));
-  
-  // --- NUEVO: Botón para restaurar catálogo manualmente ---
-  document.getElementById('resetCatalogBtn').addEventListener('click', () => {
-    if (confirm('¿Restaurar el catálogo a los valores por defecto?\n\nSe perderán los cambios de nombre que hayas hecho a los productos base y los productos que agregaste manualmente. Los pedidos y trabajadores no se borrarán.')) {
-      State.productos = PRODUCTOS_DEFAULT.map(p => ({ ...p }));
-      saveProductos();
-      Storage.set(KEYS.productosVersion, PRODUCTOS_VERSION);
-      renderProductos();
-      renderSearchResults();
-      alert('Catálogo restaurado y precios actualizados.');
-    }
-  });
-
-  document.getElementById('productSearch').addEventListener('input', (e) => {
-    State.productSearchQuery = e.target.value;
-    renderProductos();
-  });
-
+  // Modal de producto
+  document.getElementById('addProductBtn').addEventListener('click', () => openProductModal());
+  document.getElementById('closeModalBtn').addEventListener('click', closeProductModal);
+  document.getElementById('cancelModalBtn').addEventListener('click', closeProductModal);
   document.getElementById('productForm').addEventListener('submit', submitProductForm);
-  document.querySelectorAll('#productModal [data-close]').forEach(el => {
-    el.addEventListener('click', closeProductModal);
-  });
 
-  document.getElementById('cerrarDia').addEventListener('click', cerrarDia);
+  // Finalizar / limpiar ticket
+  document.getElementById('finalizeTicketBtn').addEventListener('click', finalizeTicket);
+  document.getElementById('clearTicketBtn').addEventListener('click', clearCurrentTicket);
+  document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
 
+  // Cerrar día
+  document.getElementById('cerrarDiaBtn').addEventListener('click', cerrarDia);
+
+  // Render inicial
   renderCurrentTicket();
   renderTodayTickets();
-  renderProductos();
   renderResumen();
   renderIPV();
 }
 
-document.addEventListener('DOMContentLoaded', init);
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => {
-      console.warn('SW registration failed:', err);
-    });
-  });
+// Arrancar la aplicación cuando el DOM esté listo
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
 }
