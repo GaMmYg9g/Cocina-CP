@@ -1,8 +1,8 @@
 // =============================================================
 // Catálogo de productos por defecto (Central Perk)
-// Edita aquí para cambiar el catálogo inicial.
-// Una vez la app arranca, los cambios se guardan en localStorage.
 // =============================================================
+
+const PRODUCTOS_VERSION = 2;   // ← súbelo cada vez que cambies precios aquí
 
 const PRODUCTOS_DEFAULT = [
   // ---------- SNACKS ----------
@@ -21,7 +21,7 @@ const PRODUCTOS_DEFAULT = [
   { id: 'p013', nombre: 'Tacos de Cerdo asado', categoria: 'Tacos', precio: 1650, descripcion: '3 masas de tacos, 150g de fajitas, salsa para acompañar' },
 
   // ---------- PIZZA ----------
-  { id: 'p020', nombre: 'Pizza de queso (Muzzarella)', categoria: 'Pizza', precio: 750, descripcion: 'Masa de pizza de 22cm, 70g de queso criollo' },
+  { id: 'p020', nombre: 'Pizza de queso', categoria: 'Pizza', precio: 750, descripcion: 'Masa de pizza de 22cm, 70g de queso criollo' },
   { id: 'p021', nombre: 'Pizza napolitana', categoria: 'Pizza', precio: 750, descripcion: '28g salsa de tomate' },
   { id: 'p022', nombre: 'Pizza de queso gouda', categoria: 'Pizza', precio: 1250, descripcion: 'Masa de pizza de 22cm, 70g de queso gouda' },
   { id: 'p023', nombre: 'Pizza 1/2 de 2 gustos', categoria: 'Pizza', precio: 1250, descripcion: '2 gustos de pizza de 22cm, 28g de salsa de tomate' },
@@ -37,11 +37,11 @@ const PRODUCTOS_DEFAULT = [
   { id: 'p037', nombre: 'Pan con bistec de Pollo', categoria: 'Sandwich', precio: 1350, descripcion: '115g de carne y ensalada' },
   { id: 'p038', nombre: 'Pan con bistec de Res', categoria: 'Sandwich', precio: 1350, descripcion: '115g de carne y ensalada' },
 
-  // ---------- ESPAGUETTIS (No aparece en la nueva carta, se mantiene igual) ----------
+  // ---------- ESPAGUETTIS (no está en carta nueva → se mantiene igual) ----------
   { id: 'p040', nombre: 'Spaguettis de queso', categoria: 'Espaguettis', precio: 650, descripcion: '200g Spaguettis, 70g de queso, salsa de tomate' },
 
   // ---------- AGREGOS ----------
-  { id: 'p050', nombre: 'Pan (entero o tostadas)', categoria: 'Agregos', precio: 150, descripcion: '70g' }, // No aparece en carta nueva, se mantiene
+  { id: 'p050', nombre: 'Pan (entero o tostadas)', categoria: 'Agregos', precio: 150, descripcion: '70g' }, // no está en carta nueva → se mantiene
   { id: 'p051', nombre: 'Atún', categoria: 'Agregos', precio: 1000, descripcion: '98g' },
   { id: 'p052', nombre: 'Queso', categoria: 'Agregos', precio: 300, descripcion: '50g' },
   { id: 'p053', nombre: 'Jamón', categoria: 'Agregos', precio: 400, descripcion: '50g' },
@@ -51,8 +51,8 @@ const PRODUCTOS_DEFAULT = [
   { id: 'p057', nombre: 'Salchicha', categoria: 'Agregos', precio: 400, descripcion: '2 unidades (88g)' },
   { id: 'p058', nombre: 'Pimiento', categoria: 'Agregos', precio: 250, descripcion: '30g' },
   { id: 'p059', nombre: 'Cebolla', categoria: 'Agregos', precio: 250, descripcion: '30g' },
-  { id: 'p066', nombre: 'Piña', categoria: 'Agregos', precio: 400, descripcion: '30g' }, // Nuevo
-  { id: 'p067', nombre: 'Hamburguesa (Agrego)', categoria: 'Agregos', precio: 650, descripcion: '120g' }, // Nuevo
+  { id: 'p066', nombre: 'Piña', categoria: 'Agregos', precio: 400, descripcion: '30g' },          // NUEVO
+  { id: 'p067', nombre: 'Hamburguesa (agrego)', categoria: 'Agregos', precio: 650, descripcion: '120g' }, // NUEVO
 
   // ---------- COCINA DE MÓNICA ----------
   { id: 'p060', nombre: 'Bistec de res', categoria: 'Cocina de Mónica', precio: 2500, descripcion: '220g' },
@@ -67,11 +67,11 @@ const PRODUCTOS_DEFAULT = [
   { id: 'p071', nombre: 'Arroz moro', categoria: 'Guarniciones', precio: 650, descripcion: '200g' },
   { id: 'p072', nombre: 'Arroz pilaf', categoria: 'Guarniciones', precio: 700, descripcion: '200g' },
   { id: 'p073', nombre: 'Ensalada de estación', categoria: 'Guarniciones', precio: 550, descripcion: '200g' },
-  { id: 'p074', nombre: 'Vianda frita', categoria: 'Guarniciones', precio: 650, descripcion: '200g' },
+  { id: 'p074', nombre: 'Vianda frita', categoria: 'Guarniciones', precio: 650, descripcion: '250g' },
 
   // ---------- POSTRES ----------
-  { id: 'p080', nombre: 'Postre del día', categoria: 'Postres', precio: 600, descripcion: '1 porción' },
-  
-  // ---------- Para Llevar (No aparece en la nueva carta, se mantiene igual) ----------
+  { id: 'p080', nombre: 'Postre del día', categoria: 'Postres', precio: 600, descripcion: '' },
+
+  // ---------- Para Llevar (no está en carta nueva → se mantiene) ----------
   { id: 'p081', nombre: 'Embace', categoria: 'Embace', precio: 200, descripcion: '' }
 ];
