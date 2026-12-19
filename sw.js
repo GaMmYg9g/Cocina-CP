@@ -3,7 +3,7 @@
 // Estrategia: Network First + Limpieza Automática de Caché
 // =============================================================
 
-const CACHE_NAME = 'central-perk-cache'; // Nombre fijo, sin versiones manuales
+const CACHE_NAME = 'central-perk-cache'; //Nombre fijo, sin versiones manuales
 
 self.addEventListener('install', (event) => {
   // Fuerza al nuevo Service Worker a activarse inmediatamente
