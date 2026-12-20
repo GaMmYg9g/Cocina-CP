@@ -3,7 +3,7 @@
 // Cache-first para el app shell → funciona 100% offline
 // =============================================================
 
-const CACHE_NAME = 'central-perk-v8';   // ← subido de v6 a v7
+const CACHE_NAME = 'central-perk-v9';   // ← subido de v6 a v7
 const APP_SHELL = [
   './',
   './index.html',
