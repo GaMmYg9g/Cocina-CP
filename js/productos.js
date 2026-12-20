@@ -4,7 +4,7 @@
 // Una vez la app arranca, los cambios se guardan en localStorage.
 // =============================================================
 
-const PRODUCTOS_VERSION = 3; // Súbelo cada vez que cambies precios aquí
+const PRODUCTOS_VERSION = 4; // Súbelo cada vez que cambies precios aquí
 
 const PRODUCTOS_DEFAULT = [
   // ---------- SNACKS ----------
@@ -40,7 +40,7 @@ const PRODUCTOS_DEFAULT = [
   { id: 'p038', nombre: 'Pan con bistec de Res', categoria: 'Sandwich', precio: 1350, descripcion: '115g de carne y ensalada' },
 
   // ---------- ESPAGUETTIS (No está en la nueva carta, se mantiene igual) ----------
-  { id: 'p040', nombre: 'Spaguettis de queso', categoria: 'Espaguettis', precio: 650, descripcion: '200g Spaguettis, 70g de queso, salsa de tomate' },
+  { id: 'p040', nombre: 'Spaguettis de queso', categoria: 'Espaguettis', precio: 800, descripcion: '200g Spaguettis, 70g de queso, salsa de tomate' },
 
   // ---------- AGREGOS ----------
   { id: 'p050', nombre: 'Pan (entero o tostadas)', categoria: 'Agregos', precio: 150, descripcion: '70g' }, // No está en nueva carta, se mantiene
